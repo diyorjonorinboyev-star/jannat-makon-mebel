@@ -264,6 +264,8 @@ let cart=get('cart',[]),fav=get('fav',[]),seen=get('seen',[]),q='',so=0,shown=16
 const by=id=>P.find(p=>p.id===id),cby=k=>C.find(c=>c.k===k),cn=c=>c[lang==='uz'?'uz':lang],num=n=>String(n).replace(/\B(?=(\d{3})+$)/g,'\u00a0');
 const pv=p=>p.p||(SHOW_LIST?p.lp:null),pr=p=>{const v=pv(p);return v?(p.e?T.approx:'')+num(v)+'\u00a0'+T.cur+(p.u&&T.unit[p.u]?' /\u00a0'+T.unit[p.u].replace(/ /g,'\u00a0'):''):T.ask};
 const PC=new Set(DATA.pc||[]),isPC=p=>PC.has(p.id.slice(0,3))&&String(p.im[0]?.[0]??'').replace(/^p\/\d+\//,'').replace('.webp','')!==''&&!String(p.im[0]?.[0]).startsWith('uploads/');
+// har bir mahsulotda eski rasmlar 5 tadan oshmaydi (premium muqova alohida)
+P.forEach(p=>{const n=isPC(p)?6:5;if(p.im.length>n)p.im=p.im.slice(0,n)});
 const src=(p,i=0)=>{if(i===0&&isPC(p))return 'premium/'+p.id.slice(0,3)+'.jpg';const n=p.im[i]?p.im[i][0]:'';return n.includes('/')?n:`p/${p.id.slice(0,3)}/${n}.webp`};
 const H=(p,i)=>p.im[i]?.[1]||1.25;
 const heart=`<svg viewBox="0 0 24 24"><path d="M12 20s-7-4.4-9.2-9A5 5 0 0 1 12 5.6 5 5 0 0 1 21.2 11C19 15.6 12 20 12 20z" stroke-linejoin="round"/></svg>`;
